@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Zap,
@@ -16,6 +16,9 @@ import {
   Activity,
   Building2,
   Landmark,
+  Github,
+  Menu,
+  Link2,
 } from 'lucide-react';
 import { Tap3pLogo } from './Tap3pLogo';
 
@@ -56,6 +59,67 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenWhitepaper,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [copiedSection, setCopiedSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleCopySectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
+    const url = `${window.location.origin}/#${sectionId}`;
+    window.history.replaceState(null, '', `/#${sectionId}`);
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    setCopiedSection(sectionId);
+    window.setTimeout(() => {
+      setCopiedSection((current) => (current === sectionId ? null : current));
+    }, 2000);
+  };
+
+  const renderSectionLink = (sectionId: string, label: string) => {
+    const isCopied = copiedSection === sectionId;
+    return (
+      <a
+        href={`#${sectionId}`}
+        onClick={(e) => handleCopySectionLink(e, sectionId)}
+        aria-label={`Copy link to ${label} section`}
+        title={`Copy link to ${label}`}
+        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono transition border ${
+          isCopied
+            ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10'
+            : 'text-zinc-500 hover:text-zinc-200 border-zinc-800/80 hover:border-zinc-700 bg-zinc-900/60'
+        }`}
+      >
+        {isCopied ? (
+          <>
+            <Check className="w-3 h-3" />
+            <span>Copied</span>
+          </>
+        ) : (
+          <Link2 className="w-3 h-3" />
+        )}
+      </a>
+    );
+  };
+
+  const NAV_LINKS = [
+    { href: '#how-it-works', label: 'How it works' },
+    { href: '#borrowers', label: 'Borrowers' },
+    { href: '#underwriters', label: 'Underwriters' },
+    { href: '#institutions', label: 'Institutions' },
+    { href: '#faq', label: 'FAQ' },
+  ];
 
   return (
     <div className="min-h-screen bg-[#0a0b0e] text-zinc-100 flex flex-col">
@@ -64,22 +128,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Tap3pLogo size={32} />
 
-          <nav className="hidden sm:flex items-center gap-7 text-sm text-zinc-400">
-            <a href="#how-it-works" className="hover:text-white transition">
-              How it works
-            </a>
-            <a href="#borrowers" className="hover:text-white transition">
-              Borrowers
-            </a>
-            <a href="#underwriters" className="hover:text-white transition">
-              Underwriters
-            </a>
-            <a href="#institutions" className="hover:text-white transition">
-              Institutions
-            </a>
-            <a href="#faq" className="hover:text-white transition">
-              FAQ
-            </a>
+          <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="hover:text-white transition"
+              >
+                {item.label}
+              </a>
+            ))}
             <button
               onClick={onOpenWhitepaper}
               className="hover:text-white transition cursor-pointer"
@@ -88,14 +146,53 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </button>
           </nav>
 
-          <button
-            onClick={() => onLaunchApp('borrower')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
-          >
-            Launch App
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => onLaunchApp('borrower')}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
+            >
+              Launch App
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="md:hidden border-t border-zinc-800/70 bg-[#0a0b0e] px-4 py-3 flex flex-col gap-1 text-sm text-zinc-300">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-lg hover:bg-zinc-900 hover:text-white transition"
+              >
+                {item.label}
+              </a>
+            ))}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenWhitepaper();
+              }}
+              className="px-3 py-2.5 rounded-lg text-left hover:bg-zinc-900 hover:text-white transition cursor-pointer"
+            >
+              Whitepaper
+            </button>
+          </nav>
+        )}
       </header>
 
       {/* Hero Section & Positioning Statement */}
@@ -133,6 +230,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <FileText className="w-4 h-4 text-zinc-400" />
             Read Whitepaper
           </button>
+          <a
+            href="https://github.com/tap3p/tap3p"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="inline-flex items-center justify-center p-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition"
+          >
+            <Github className="w-5 h-5" />
+          </a>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-400">
@@ -231,12 +338,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* How It Works */}
       <section
         id="how-it-works"
-        className="border-t border-zinc-800/70 bg-[#0d0f14] py-24"
+        className="scroll-mt-20 border-t border-zinc-800/70 bg-[#0d0f14] py-24"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="max-w-xl mb-14">
-            <div className="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">
-              How it works
+            <div className="flex items-center gap-2 mb-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-indigo-400">
+                How it works
+              </div>
+              {renderSectionLink('how-it-works', 'How it works')}
             </div>
             <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Three simple steps to keep your loan safe.
@@ -289,11 +399,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Benefits for Borrowers */}
       <section
         id="borrowers"
-        className="py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full"
+        className="scroll-mt-20 py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full"
       >
         <div className="max-w-xl mb-14">
-          <div className="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">
-            For borrowers
+          <div className="flex items-center gap-2 mb-2">
+            <div className="text-xs font-mono uppercase tracking-wider text-indigo-400">
+              For borrowers
+            </div>
+            {renderSectionLink('borrowers', 'For borrowers')}
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Built to keep your crypto—and your peace of mind.
@@ -346,12 +459,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* For Underwriters */}
       <section
         id="underwriters"
-        className="border-t border-zinc-800/70 bg-[#0d0f14] py-24"
+        className="scroll-mt-20 border-t border-zinc-800/70 bg-[#0d0f14] py-24"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="max-w-xl mb-14">
-            <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
-              For underwriters
+            <div className="flex items-center gap-2 mb-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+                For underwriters
+              </div>
+              {renderSectionLink('underwriters', 'For underwriters')}
             </div>
             <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               Put idle stablecoins to work protecting loans.
@@ -413,11 +529,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* For Institutions */}
       <section
         id="institutions"
-        className="py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full"
+        className="scroll-mt-20 py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full"
       >
         <div className="max-w-2xl mb-14">
-          <div className="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">
-            For institutions
+          <div className="flex items-center gap-2 mb-2">
+            <div className="text-xs font-mono uppercase tracking-wider text-indigo-400">
+              For institutions
+            </div>
+            {renderSectionLink('institutions', 'For institutions')}
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             On-demand protection for treasuries, funds, and trading desks.
@@ -513,12 +632,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* FAQ Section */}
       <section
         id="faq"
-        className="border-t border-zinc-800/70 bg-[#0d0f14] py-24 w-full"
+        className="scroll-mt-20 border-t border-zinc-800/70 bg-[#0d0f14] py-24 w-full"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-12 text-center">
-          <div className="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">
-            FAQ
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="text-xs font-mono uppercase tracking-wider text-indigo-400">
+              FAQ
+            </div>
+            {renderSectionLink('faq', 'FAQ')}
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Frequently asked questions
