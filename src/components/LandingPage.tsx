@@ -19,6 +19,7 @@ import {
   Github,
   Menu,
   Link2,
+  Linkedin,
 } from 'lucide-react';
 import { Tap3pLogo } from './Tap3pLogo';
 
@@ -119,6 +120,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     { href: '#underwriters', label: 'Underwriters' },
     { href: '#institutions', label: 'Institutions' },
     { href: '#faq', label: 'FAQ' },
+    { href: '#team', label: 'Team' },
   ];
 
   return (
@@ -677,6 +679,61 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             );
           })}
         </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section
+        id="team"
+        className="scroll-mt-20 py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full"
+      >
+        <div className="flex items-center gap-2.5 mb-10">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+            Team
+          </h2>
+          {renderSectionLink('team', 'Team')}
+        </div>
+
+        <div className="border-t border-zinc-800/70 pt-8 max-w-2xl">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <h3 className="text-lg font-semibold text-white">
+              Sridhar Ganesan
+            </h3>
+            <a
+              href="https://www.linkedin.com/in/sridhar-ganesan-b10902284/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sridhar Ganesan on LinkedIn"
+              title="LinkedIn"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 border border-zinc-800/80 transition shrink-0"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+          </div>
+
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            17+ years of software development experience, in crypto since 2016.
+            Built a stablecoin protocol from scratch and deployed it on Ethereum
+            mainnet in early 2025. Developed{' '}
+            <a
+              href="https://ilumina.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-indigo-400 hover:text-indigo-300 transition"
+            >
+              ilumina.dev
+            </a>{' '}
+            (a smart contract simulation tool) and{' '}
+            <a
+              href="https://eigenarc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-indigo-400 hover:text-indigo-300 transition"
+            >
+              eigenarc.com
+            </a>{' '}
+            (encrypted forms for businesses).
+          </p>
         </div>
       </section>
 
