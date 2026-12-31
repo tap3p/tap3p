@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tap3p-p1" x1="12" y1="26" x2="34" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="tap3p-p2" x1="52" y1="26" x2="30" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Minimal dark container -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#11131C"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#262A38" stroke-width="1.5"/>
+
+  <!-- Left third-party capital ring supporting from below -->
+  <circle cx="23.5" cy="38.5" r="11.5" stroke="url(#tap3p-p1)" stroke-width="4.2"/>
+
+  <!-- Right third-party capital ring supporting from below -->
+  <circle cx="40.5" cy="38.5" r="11.5" stroke="url(#tap3p-p2)" stroke-width="4.2"/>
+
+  <!-- Top borrower position ring lifted & backed by third-party capital -->
+  <circle cx="32" cy="23.5" r="11.5" fill="#11131C" fill-opacity="0.65" stroke="#F4F4F5" stroke-width="4.2"/>
+</svg>
