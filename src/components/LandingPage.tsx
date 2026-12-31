@@ -128,7 +128,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Navbar */}
       <header className="border-b border-zinc-800/70 bg-[#0a0b0e]/90 backdrop-blur sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Tap3pLogo size={32} />
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileMenuOpen(false);
+              if (window.location.hash) {
+                window.history.replaceState(null, '', '/');
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="hover:opacity-90 transition"
+            title="tap3p Home"
+          >
+            <Tap3pLogo size={32} />
+          </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
             {NAV_LINKS.map((item) => (
@@ -741,7 +755,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <footer className="border-t border-zinc-800/70 py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <Tap3pLogo size={24} className="mb-1.5" />
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                if (window.location.hash) {
+                  window.history.replaceState(null, '', '/');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-block mb-1.5 hover:opacity-90 transition"
+              title="tap3p Home"
+            >
+              <Tap3pLogo size={24} />
+            </a>
             <p className="text-xs text-zinc-500">
               tap3p.org · Tap into third-party capital.
             </p>

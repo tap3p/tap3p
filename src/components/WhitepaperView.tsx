@@ -115,7 +115,13 @@ export const WhitepaperView: React.FC<WhitepaperViewProps> = ({
               Home
             </button>
             <span className="text-zinc-700">/</span>
-            <Tap3pLogo size={26} />
+            <button
+              onClick={onBack}
+              className="cursor-pointer hover:opacity-90 transition"
+              title="Back to tap3p Home"
+            >
+              <Tap3pLogo size={26} />
+            </button>
           </div>
 
           <button
